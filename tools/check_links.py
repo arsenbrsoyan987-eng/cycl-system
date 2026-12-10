@@ -19,7 +19,9 @@ for page in PAGES:
     ids = set(ID_RE.findall(text))
     hrefs = LINK_RE.findall(text)
 
-    local_pages = sorted({h for h in hrefs if h.endswith(".html")})
+    local_pages = sorted(
+        {h for h in hrefs if h.endswith(".html") and not h.startswith(("http", "//"))}
+    )
     missing_pages = [p for p in local_pages if not (ROOT / p).exists()]
 
     anchors = [h for h in hrefs if h.startswith("#")]

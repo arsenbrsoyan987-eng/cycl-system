@@ -13,6 +13,23 @@ python3 -m http.server 8787
 
 Сборка не нужна: статический HTML + CSS + JS, без зависимостей.
 
+## Публикация
+
+Сайт живёт на GitHub Pages: **https://arsenbrsoyan987-eng.github.io/cycl-system/**
+
+```bash
+python3 tools/publish_pages.py --dry-run   # что изменится
+python3 tools/publish_pages.py             # выложить
+```
+
+Скрипт клонирует user-site репозиторий `arsenbrsoyan987-eng.github.io`, копирует туда
+`index.html`, `privacy.html`, `offer.html`, `css/`, `js/`, `assets/` в подпапку `cycl-system/`
+и пушит. Токен берётся из Keychain (`security find-internet-password -s github.com -w`),
+в файлы не пишется. Пересборка Pages занимает 30–90 секунд, адрес постоянный и по HTTPS.
+
+Пути в разметке относительные, поэтому подпапка работает без правок. `canonical` и `og:url`
+на всех страницах указывают на этот адрес — при переезде на свой домен их нужно поменять.
+
 ## Структура
 
 ```
@@ -30,6 +47,7 @@ photos/PROMPTS.md       промпты для AI-фотографий под к�
 tools/gen_assets.py     генератор SVG-постеров
 tools/opt_images.py     проставляет loading="lazy" декоративным постерам
 tools/swap_photos.sh    подмена SVG на готовые assets/*.jpg
+tools/publish_pages.py  публикация на GitHub Pages
 tools/preview.html      превью всех постеров
 ```
 
@@ -71,7 +89,7 @@ node tools/probe.mjs "http://localhost:8787/privacy.html" "return document.title
 ```
 
 `check_links.py` проходит по всем `*.html` в корне: считает битые якоря, пустые `href="#"`
-и ссылки на несуществующие страницы.
+и ссылки на несуществующие страницы (внешние адреса пропускает).
 
 ## Скриншоты
 
