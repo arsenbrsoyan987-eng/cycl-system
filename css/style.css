@@ -459,6 +459,44 @@ select:focus-visible {
 }
 .fact p { font-size: 14px; color: var(--muted); line-height: 1.6; }
 
+/* ────────────────────────────────────────── миссия */
+
+.mission { text-align: left; }
+
+.mission__text {
+  font-family: var(--ff-head);
+  font-weight: 500;
+  font-size: clamp(26px, 3.6vw, 50px);
+  line-height: 1.14;
+  letter-spacing: .005em;
+  text-transform: uppercase;
+  max-width: 22ch;
+  margin: 0 0 clamp(32px, 4vw, 56px);
+}
+
+.mission__sign {
+  margin: 0;
+  padding-top: 28px;
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 100%;
+}
+.mission__sign strong {
+  font-family: var(--ff-head);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.mission__sign span {
+  font-size: 11px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
 /* ────────────────────────────────────────── направления */
 
 .goals {
@@ -1325,4 +1363,6 @@ select:focus-visible {
   .doc__toc { padding: 22px 20px; }
   .doc__content { font-size: 14.5px; }
   .doc__foot .btn { width: 100%; }
+
+  .mission__text { max-width: none; }
 }
