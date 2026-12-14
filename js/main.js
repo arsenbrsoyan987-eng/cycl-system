@@ -43,7 +43,7 @@
 
   /* ── появление блоков при скролле ─────────────────────── */
   const targets = document.querySelectorAll(
-    '.section__head, .fact, .goal, .step, .mini, .diag__item, .diag__cta, .price, .coach__photo, .coach__body, .faq__item, .split__left, .split__right'
+    '.section__head, .goal, .step, .mini, .diag__item, .diag__cta, .price, .coach__photo, .coach__body, .faq__item, .split__left, .split__right, .who__text, .who__needs li, .mission__text'
   );
 
   if ('IntersectionObserver' in window) {

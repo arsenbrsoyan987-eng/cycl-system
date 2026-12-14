@@ -40,6 +40,7 @@ PAIRS = [
     ("основной текст / фон", TEXT, BG, 4.5),
     ("основной текст / панель", TEXT, PANEL, 4.5),
     ("muted / фон", MUTED, BG, 4.5),
+    ("muted / тёмный фон (портрет клиента)", MUTED, BG_DARK, 4.5),
     ("muted / панель", MUTED, PANEL, 4.5),
     ("muted / глубокий фон (миссия)", MUTED, BG_DEEP, 4.5),
     ("muted-2 (eyebrow) / фон", MUTED_2, BG, 4.5),

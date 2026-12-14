@@ -363,10 +363,10 @@ select:focus-visible {
 .hero__badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 44px;
+  gap: 34px 44px;
   padding-top: 32px;
   border-top: 1px solid var(--line);
-  max-width: 720px;
+  max-width: 880px;
 }
 .hero__badges div { display: flex; align-items: baseline; gap: 12px; }
 .hero__badges strong {
@@ -425,40 +425,6 @@ select:focus-visible {
 
 .split--reverse .split__left { order: 0; }
 
-/* ────────────────────────────────────────── факты */
-
-.facts {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--line-soft);
-  border: 1px solid var(--line-soft);
-  border-radius: var(--r);
-  overflow: hidden;
-}
-
-.fact {
-  background: var(--bg);
-  padding: 32px 26px 34px;
-  transition: background .3s ease;
-}
-.fact:hover { background: var(--panel); }
-
-.fact__num {
-  font-family: var(--ff-head);
-  font-size: 12px;
-  letter-spacing: .18em;
-  color: var(--ice);
-  display: block;
-  margin-bottom: 20px;
-}
-.fact h3 {
-  font-size: 19px;
-  margin-bottom: 12px;
-  letter-spacing: .01em;
-}
-.fact p { font-size: 14px; color: var(--muted); line-height: 1.6; }
-
 /* ────────────────────────────────────────── миссия */
 
 .mission { text-align: left; }
@@ -496,6 +462,74 @@ select:focus-visible {
   text-transform: uppercase;
   color: var(--muted-2);
 }
+
+/* ────────────────────────────────────────── портрет клиента */
+
+.who__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
+}
+
+.who__aside {
+  position: sticky;
+  top: 96px;
+  border-left: 2px solid rgba(159, 232, 255, .5);
+  padding: 4px 0 4px 24px;
+}
+
+.who__quote {
+  font-family: var(--ff-head);
+  font-weight: 500;
+  font-size: clamp(20px, 2.1vw, 27px);
+  line-height: 1.24;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  margin: 0 0 18px;
+}
+
+.who__note {
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  margin: 0;
+}
+
+.who__text p { color: var(--muted); font-size: 15.5px; }
+.who__text p:first-child { color: var(--text); }
+
+.who__needs {
+  list-style: none;
+  margin: clamp(40px, 5vw, 64px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line-soft);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+
+.who__needs li {
+  background: var(--bg-dark);
+  padding: 28px 24px 30px;
+}
+
+.who__needs b {
+  display: block;
+  font-family: var(--ff-head);
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--ice);
+  margin-bottom: 10px;
+}
+
+.who__needs span { font-size: 14px; color: var(--muted); }
 
 /* ────────────────────────────────────────── направления */
 
@@ -855,6 +889,11 @@ select:focus-visible {
   font-size: 30px;
   font-weight: 400;
   letter-spacing: .02em;
+}
+.price__sum--text {
+  font-size: 19px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
 }
 
 /* ────────────────────────────────────────── форма */
@@ -1254,6 +1293,7 @@ select:focus-visible {
 
 @media (max-width: 1240px) {
   .header__phone { display: none; }
+  .nav { gap: 20px; font-size: 11px; }
 }
 
 @media (max-width: 1120px) {
@@ -1261,7 +1301,6 @@ select:focus-visible {
 }
 
 @media (max-width: 1080px) {
-  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .goals { grid-template-columns: 1fr; }
   .goal { grid-template-columns: 38% 1fr; }
@@ -1334,6 +1373,10 @@ select:focus-visible {
   .prices { grid-template-columns: 1fr; }
   .form-wrap { grid-template-columns: 1fr; }
 
+  .who__layout { grid-template-columns: 1fr; gap: 30px; }
+  .who__aside { position: static; }
+  .who__needs { grid-template-columns: 1fr; }
+
   .hero { padding: 120px 0 70px; min-height: auto; }
   .hero__badges { gap: 26px 34px; }
   .hero__scroll { display: none; }
@@ -1342,7 +1385,6 @@ select:focus-visible {
 }
 
 @media (max-width: 620px) {
-  .facts { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; }
   .steps .step--accent { grid-column: auto; }
   .form-wrap, .form-wrap > * { min-width: 0; }

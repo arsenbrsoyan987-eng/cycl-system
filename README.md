@@ -33,7 +33,7 @@ python3 tools/publish_pages.py             # выложить
 ## Структура
 
 ```
-index.html              лендинг (секции: top, system, goals, process,
+index.html              лендинг (секции: top, who, system, goals, process,
                         diagnostics, price, form, faq)
 privacy.html            политика обработки персональных данных
 offer.html              договор-оферта
